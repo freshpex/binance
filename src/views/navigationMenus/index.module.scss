@@ -1,0 +1,142 @@
+.menu {
+  margin-left: 16px;
+
+  ul {
+    display: flex;
+    list-style: none;
+
+    li {
+      padding: 24px 0px;
+      margin-right: 24px;
+
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      &:hover {
+        .sub_menu {
+          display: block;
+        }
+      }
+
+      &:hover {
+        &::before {
+          position: absolute;
+          content: "";
+          bottom: 0;
+          height: 4px;
+          width: 24px;
+          background-color: #FCD535;
+
+        }
+      }
+
+      a {
+        color: var(--color-textPrimary);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 22px;
+
+
+      }
+
+      .sub_menu {
+        display: none;
+        position: absolute;
+        z-index: 1300;
+        top: 70px;
+        padding: 24px 24px 0px 24px;
+        border-radius: 0px 0px 8px 8px;
+        background: var(--color-popupBg, #fff);
+        box-shadow: 0px 8px 8px 0px rgba(24, 26, 32, .08);
+
+        .group_area {
+          display: flex;
+
+          .group {
+            margin-right: 12px;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+
+    ul {
+      flex-direction: column;
+      width: 100%;
+
+      li {
+        width: 100%;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--color-border);
+
+        .menu_item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 16px 0;
+          width: 100%;
+        }
+
+        .mobile_toggle {
+          background: none;
+          border: none;
+          padding: 8px;
+          cursor: pointer;
+
+          .arrow {
+            border: solid var(--color-textPrimary);
+            border-width: 0 2px 2px 0;
+            display: inline-block;
+            padding: 3px;
+            transition: transform 0.3s ease;
+
+            &.down {
+              transform: rotate(45deg);
+            }
+
+            &.up {
+              transform: rotate(-135deg);
+            }
+          }
+        }
+
+        a {
+          width: 100%;
+          display: block;
+        }
+
+        .sub_menu {
+          position: static;
+          display: none;
+          padding: 0;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          
+          &.show {
+            display: block;
+          }
+
+          .group_area {
+            flex-direction: column;
+            padding: 8px 16px;
+
+            .group {
+              width: 100%;
+              padding: 8px 0;
+            }
+          }
+        }
+
+        &.active {
+          background-color: var(--color-bg2);
+        }
+      }
+    }
+  }
+}
